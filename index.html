@@ -79,7 +79,7 @@ h2{font-size:clamp(2.4rem,4.6vw,3.9rem);font-weight:800}
 /* HERO: the squeegee edge */
 .hero{position:relative;height:clamp(700px,calc(100vh - 100px),820px);overflow:hidden;background:var(--ice);isolation:isolate}
 .hero__photo{position:absolute;inset:0;z-index:-2}
-.hero__photo img{width:100%;height:100%;object-fit:cover;object-position:62% 58%}
+.hero__photo img{width:100%;height:100%;object-fit:cover;object-position:70% 55%}
 .hero__frost{position:absolute;inset:0;z-index:-1;
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
@@ -182,16 +182,40 @@ h2{font-size:clamp(2.4rem,4.6vw,3.9rem);font-weight:800}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* areas */
-.areas{background:var(--navy-deep);color:#fff;padding:6rem 0 0;position:relative;overflow:hidden}
-.areas .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem;align-items:start}
+.areas{background:radial-gradient(1200px 600px at 20% 30%,#123170 0%,var(--navy-deep) 60%);color:#fff;padding:6rem 0 0;position:relative;overflow:hidden}
+.areas__head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:3rem}
+.areas h2{color:#fff;max-width:14ch}
 .areas h2::before{content:"";display:block;width:64px;height:6px;border-radius:6px;background:var(--leaf);margin-bottom:1.6rem}
-.areas h2{color:#fff}
-.areas .lede{color:#AFC3E2}
-.areas__count{font-family:var(--display);font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:900;font-size:clamp(8rem,15vw,13rem);line-height:.8;color:transparent;-webkit-text-stroke:2px var(--leaf);margin:0 0 1rem}
-.chips{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;margin:0;padding:0}
-.chips a{display:inline-block;text-decoration:none;padding:.6rem 1rem;border-radius:10px;border:1px solid rgba(175,195,226,.35);font-weight:600;font-size:.95rem;color:#E3ECF8;transition:background .25s,border-color .25s,color .25s}
-.chips a:hover{background:var(--leaf);border-color:var(--leaf);color:#fff}
-.chips li:nth-child(-n+10) a{border-color:rgba(125,184,236,.7);color:#fff}
+.areas .lede{color:#AFC3E2;margin:0}
+.areas__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:center}
+.areas__map{position:relative;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(175,195,226,.18);padding:1rem}
+.map{width:100%;height:auto;display:block;overflow:visible}
+.map .ring{fill:none;stroke:rgba(175,195,226,.22);stroke-dasharray:3 7}
+.map .km{fill:rgba(175,195,226,.55);font:600 11px var(--body)}
+.map .river{fill:none;stroke:#3B8EE0;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.65;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.6s ease}
+.areas__map.is-in .river{stroke-dashoffset:0}
+.map .sweep{transform-origin:300px 290px;animation:sweep 9s linear infinite}
+@keyframes sweep{to{transform:rotate(-360deg)}}
+.map .dot--hood{fill:#7DB8EC;transition:r .25s,fill .25s}
+.map .dot--town{fill:var(--navy-deep);stroke:var(--leaf);stroke-width:3;transition:fill .25s,stroke-width .25s}
+.map .dot--hub{fill:var(--leaf);stroke:#fff;stroke-width:3}
+.map .pulse{fill:none;stroke:var(--leaf);stroke-width:2;transform-origin:300px 290px;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.7);opacity:1}100%{transform:scale(3.2);opacity:0}}
+.map .lbl{fill:#DCE7F5;font:600 13px var(--body);paint-order:stroke;stroke:var(--navy-deep);stroke-width:4px;transition:fill .25s}
+.map .lbl--hub{fill:#fff;font:800 19px var(--display);font-stretch:74%;font-variation-settings:"wdth" 74}
+.map .north path{fill:var(--leaf)}
+.map .north text{fill:#AFC3E2;font:700 12px var(--body)}
+.map .is-hot .dot--town{fill:var(--leaf);stroke-width:5}
+.map .is-hot .lbl{fill:var(--leaf)}
+.map .dot--hood.is-hot{fill:#fff;r:6}
+.areas__lists h3{color:#fff;font-size:1.45rem;font-weight:700;font-stretch:80%;font-variation-settings:"wdth" 80;margin:0 0 1rem}
+.areas__lists h3:not(:first-child){margin-top:2.2rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;padding:0}
+.chips a{display:inline-flex;align-items:center;gap:.45rem;text-decoration:none;padding:.5rem .85rem;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(175,195,226,.25);font-weight:600;font-size:.92rem;color:#E3ECF8;transition:background .25s,border-color .25s,color .25s,transform .25s}
+.chips a::before{content:"";width:7px;height:7px;border-radius:50%;background:#7DB8EC}
+.chips--towns a::before{background:var(--leaf)}
+.chips a:hover,.chips a:focus-visible{background:var(--leaf);border-color:var(--leaf);color:#fff;transform:translateY(-2px)}
+.chips a:hover::before{background:#fff}
 .skyline{display:block;width:100%;height:auto;margin-top:4.5rem}
 .skyline path{fill:none;stroke:rgba(125,184,236,.55);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 3.2s ease}
 .skyline.is-in path{stroke-dashoffset:0}
@@ -221,16 +245,26 @@ summary:hover{color:var(--blue)}
 details p{margin:0 0 1.6rem;color:var(--muted);max-width:60ch;padding-right:3rem}
 
 /* cta */
-.cta{position:relative;overflow:hidden;background:var(--blue);color:#fff;isolation:isolate}
-.cta__photo{position:absolute;inset:0;z-index:-2}
-.cta__photo img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
-.cta::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(18,48,106,.96) 0%,rgba(18,48,106,.92) 46%,rgba(31,120,209,.55) 46.3%,rgba(31,120,209,.25) 100%)}
-.cta .wrap{padding:6rem 0;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
-.cta h2{color:#fff;font-size:clamp(2.6rem,5vw,4.4rem)}
-.cta p{margin:.8rem 0 0;color:#C9D8EE;font-size:1.15rem}
-.cta__btns{display:flex;gap:.8rem;flex-wrap:wrap}
-.cta .btn--line{color:#fff;border-color:#fff;background:rgba(10,29,68,.3)}
-.cta .btn--line:hover{background:#fff;color:var(--navy)}
+.cta{padding:0 0 6rem;background:#fff}
+.cta__card{position:relative;overflow:hidden;border-radius:30px;min-height:470px;display:flex;align-items:center;isolation:isolate;background:var(--navy);box-shadow:0 40px 80px -40px rgba(18,48,106,.6)}
+.cta__photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;z-index:-3;transform:scale(1.06);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
+.cta__card.is-in .cta__photo{transform:scale(1)}
+.cta__glass{--c:100%;position:absolute;inset:0;z-index:-2;background:linear-gradient(120deg,rgba(10,29,68,.97) 0%,rgba(18,48,106,.94) 55%,rgba(31,120,209,.9) 100%);clip-path:polygon(0 0,calc(var(--c) + 8%) 0,var(--c) 100%,0 100%);transition:clip-path 1.6s cubic-bezier(.65,0,.25,1) .2s}
+.cta__blade{--c:100%;position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--sky),var(--blue));clip-path:polygon(calc(var(--c) + 8%) 0,calc(var(--c) + 8% + 7px) 0,calc(var(--c) + 7px) 100%,var(--c) 100%);transition:clip-path 1.6s cubic-bezier(.65,0,.25,1) .2s}
+.cta__card.is-in .cta__glass,.cta__card.is-in .cta__blade{--c:52%}
+.cta__body{position:relative;padding:4rem 3.5rem;max-width:620px}
+.cta h2{color:#fff;font-size:clamp(2.8rem,5.4vw,5rem);font-weight:900;font-stretch:66%;font-variation-settings:"wdth" 66;line-height:.92}
+.cta p{margin:1rem 0 0;color:#C9D8EE;font-size:1.15rem}
+.cta__btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+.btn--glass{color:#fff;border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.08)}
+.btn--glass:hover{background:#fff;color:var(--navy);border-color:#fff}
+.cta .spark{color:var(--blue);filter:drop-shadow(0 0 6px #fff);opacity:0;animation:twinkle 3.6s ease-in-out infinite}
+.cta__seal{position:absolute;right:3rem;bottom:2.5rem;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;text-decoration:none;box-shadow:0 18px 40px -12px rgba(10,29,68,.5);transition:transform .3s}
+.cta__seal:hover{transform:scale(1.06)}
+.cta__ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite}
+.cta__ring text{font:700 15px var(--body);fill:var(--navy)}
+.cta__seal-ico{width:64px;height:64px;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center}
+.cta__seal-ico svg{width:28px;height:28px}
 
 /* footer */
 .footer{background:var(--navy-deep);color:#AFC3E2;font-size:.95rem;padding:5rem 0 0}
@@ -254,6 +288,8 @@ details p{margin:0 0 1.6rem;color:var(--muted);max-width:60ch;padding-right:3rem
 .mbar{display:none}
 
 @media (max-width:1080px){
+  .areas__grid{grid-template-columns:1fr}
+  .areas__map{max-width:640px}
   .nav,.header__phone{display:none}
   .menu-btn{display:block}
   .header__cta{margin-left:0}
@@ -289,12 +325,23 @@ details p{margin:0 0 1.6rem;color:var(--muted);max-width:60ch;padding-right:3rem
   .panels{flex-direction:column;height:auto}
   .panel,.panel.is-open{flex:none;height:440px}
   .panel .panel__body{max-height:none;opacity:1}
-  .why .wrap,.areas .wrap,.faq .wrap{grid-template-columns:1fr;gap:2.5rem}
+  .why .wrap,.faq .wrap,.areas__grid{grid-template-columns:1fr;gap:2.5rem}
+  .areas__map{padding:.4rem}
+  .map .lbl{font-size:19px}
+  .map .lbl--hub{font-size:24px}
+  .map .km{display:none}
+  .cta{padding-bottom:4rem}
+  .cta__card{min-height:0;align-items:flex-start;padding-bottom:180px}
+  .cta__card .cta__glass,.cta__card.is-in .cta__glass{clip-path:polygon(0 0,100% 0,100% calc(100% - 210px),0 calc(100% - 160px))}
+  .cta__card .cta__blade,.cta__card.is-in .cta__blade{clip-path:polygon(100% calc(100% - 210px),100% calc(100% - 204px),0 calc(100% - 154px),0 calc(100% - 160px))}
+  .cta__body{padding:2.6rem 1.6rem}
+  .cta__seal{width:110px;height:110px;right:1.2rem;bottom:1.2rem}
+  .cta__ring text{font-size:15px}
+  .cta__seal-ico{width:48px;height:48px}
   .badge{max-width:340px}
   .reasons{grid-template-columns:1fr}
   .reasons li:nth-child(n){padding:1.1rem 0;border-right:0}
   .faq__aside{position:static}
-  .cta::before{background:linear-gradient(180deg,rgba(18,48,106,.95),rgba(18,48,106,.85))}
   .footer__grid{grid-template-columns:1fr}
   .mbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--navy);padding-bottom:env(safe-area-inset-bottom,0px)}
   .mbar a{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.65rem 0;color:#fff;text-decoration:none;font-weight:700;font-size:.85rem}
@@ -356,7 +403,7 @@ details p{margin:0 0 1.6rem;color:var(--muted);max-width:60ch;padding-right:3rem
 
 <main>
 <section class="hero" id="hero" aria-label="Introduction">
-  <div class="hero__photo"><img src="images/standard-cleaning.webp" alt="A bright, freshly cleaned open-plan kitchen and living room" fetchpriority="high"></div>
+  <div class="hero__photo"><img src="images/hero-kitchen-living.webp" alt="A bright, freshly cleaned open-plan kitchen and living room with snowy trees outside" fetchpriority="high"></div>
   <div class="hero__frost" aria-hidden="true"></div>
   <div class="hero__blade" aria-hidden="true"></div>
   <svg class="spark" style="top:22%;right:16%" aria-hidden="true"><use href="#i-spark"/></svg>
@@ -489,44 +536,93 @@ details p{margin:0 0 1.6rem;color:var(--muted);max-width:60ch;padding-right:3rem
 
 <section class="areas" id="areas" aria-labelledby="areas-title">
   <div class="wrap">
-    <div>
+    <div class="areas__head">
       <h2 id="areas-title">Serving 32 Edmonton-Area Communities</h2>
       <p class="lede">Find house cleaning in your neighbourhood.</p>
     </div>
-    <ul class="chips">
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/edmonton">Edmonton</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/st-albert">St. Albert</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/sherwood-park">Sherwood Park</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/spruce-grove">Spruce Grove</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/stony-plain">Stony Plain</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/leduc">Leduc</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/beaumont">Beaumont</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/fort-saskatchewan">Fort Saskatchewan</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/devon">Devon</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/morinville">Morinville</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/gibbons">Gibbons</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/bon-accord">Bon Accord</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/ardrossan">Ardrossan</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/nisku">Nisku</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/downtown-edmonton">Downtown Edmonton</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/windermere">Windermere</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/terwillegar">Terwillegar</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/riverbend">Riverbend</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/mill-woods">Mill Woods</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/old-strathcona">Old Strathcona</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/glenora">Glenora</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/wihkwentowin-oliver">Wîhkwêntôwin (Oliver)</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/westmount">Westmount</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/highlands">Highlands</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/griesbach">Griesbach</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/belgravia">Belgravia</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/bonnie-doon">Bonnie Doon</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/summerside">Summerside</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/rutherford">Rutherford</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/ambleside">Ambleside</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/laurel">Laurel</a></li>
-      <li><a href="https://www.spotlessedgecleaning.ca/areas/west-edmonton">West Edmonton</a></li>
-    </ul>
+    <div class="areas__grid">
+      <div class="areas__map reveal">
+      <svg class="map" viewBox="0 0 600 580" role="img" aria-label="Map of the Edmonton-area communities Spotless Edge serves">
+      <defs><radialGradient id="glow"><stop offset="0" stop-color="#1F78D1" stop-opacity=".45"/><stop offset="1" stop-color="#1F78D1" stop-opacity="0"/></radialGradient><linearGradient id="sweepg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6AB23A" stop-opacity="0"/><stop offset="1" stop-color="#6AB23A" stop-opacity=".16"/></linearGradient></defs>
+      <circle class="ring" cx="300" cy="290" r="68"/><circle class="ring" cx="300" cy="290" r="170"/><circle class="ring" cx="300" cy="290" r="272"/><text class="km" x="354" y="342">10 km</text><text class="km" x="426" y="414">25 km</text><text class="km" x="498" y="486">40 km</text><g class="sweep"><path d="M300 290L550 290A250 250 0 0 0 516.5 165Z" fill="url(#sweepg)"/></g>
+      <g transform="translate(300 290) scale(1.097) translate(-300 -290)"><path class="river" pathLength="1" d="M52 476 126 402 188 377 238 327 263 315 288 296 319 284 350 253 387 228 436 178 486 129 573 79"/>
+      <circle cx="300" cy="290" r="110" fill="url(#glow)"/>
+      <circle class="dot dot--hood" data-area="downtown-edmonton" cx="300.0" cy="290.0" r="3.4"><title>Downtown Edmonton</title></circle>
+      <circle class="dot dot--hood" data-area="windermere" cx="231.8" cy="383.0" r="3.4"><title>Windermere</title></circle>
+      <circle class="dot dot--hood" data-area="terwillegar" cx="244.2" cy="358.2" r="3.4"><title>Terwillegar</title></circle>
+      <circle class="dot dot--hood" data-area="riverbend" cx="250.4" cy="333.4" r="3.4"><title>Riverbend</title></circle>
+      <circle class="dot dot--hood" data-area="mill-woods" cx="349.6" cy="358.2" r="3.4"><title>Mill Woods</title></circle>
+      <circle class="dot dot--hood" data-area="old-strathcona" cx="306.2" cy="305.5" r="3.4"><title>Old Strathcona</title></circle>
+      <circle class="dot dot--hood" data-area="glenora" cx="269.0" cy="286.9" r="3.4"><title>Glenora</title></circle>
+      <circle class="dot dot--hood" data-area="wihkwentowin-oliver" cx="287.6" cy="283.8" r="3.4"><title>Wîhkwêntôwin (Oliver)</title></circle>
+      <circle class="dot dot--hood" data-area="westmount" cx="278.3" cy="271.4" r="3.4"><title>Westmount</title></circle>
+      <circle class="dot dot--hood" data-area="highlands" cx="337.2" cy="271.4" r="3.4"><title>Highlands</title></circle>
+      <circle class="dot dot--hood" data-area="griesbach" cx="293.8" cy="228.0" r="3.4"><title>Griesbach</title></circle>
+      <circle class="dot dot--hood" data-area="belgravia" cx="272.1" cy="314.8" r="3.4"><title>Belgravia</title></circle>
+      <circle class="dot dot--hood" data-area="bonnie-doon" cx="324.8" cy="305.5" r="3.4"><title>Bonnie Doon</title></circle>
+      <circle class="dot dot--hood" data-area="summerside" cx="324.8" cy="389.2" r="3.4"><title>Summerside</title></circle>
+      <circle class="dot dot--hood" data-area="rutherford" cx="281.4" cy="389.2" r="3.4"><title>Rutherford</title></circle>
+      <circle class="dot dot--hood" data-area="ambleside" cx="225.6" cy="367.5" r="3.4"><title>Ambleside</title></circle>
+      <circle class="dot dot--hood" data-area="laurel" cx="368.2" cy="370.6" r="3.4"><title>Laurel</title></circle>
+      <circle class="dot dot--hood" data-area="west-edmonton" cx="219.4" cy="290.0" r="3.4"><title>West Edmonton</title></circle>
+      <g class="dot-g" data-area="edmonton"><circle class="pulse" cx="300" cy="290" r="14"/><circle class="dot dot--hub" cx="300" cy="290" r="9"/></g><text class="lbl lbl--hub" x="316" y="318">Edmonton</text>
+      <g class="dot-g" data-area="st-albert"><circle class="dot dot--town" cx="225.6" cy="203.2" r="6"/><text class="lbl" x="235.6" y="207.2" text-anchor="start">St. Albert</text></g>
+      <g class="dot-g" data-area="sherwood-park"><circle class="dot dot--town" cx="424.0" cy="277.6" r="6"/><text class="lbl" x="424.0" y="299.6" text-anchor="middle">Sherwood Park</text></g>
+      <g class="dot-g" data-area="spruce-grove"><circle class="dot dot--town" cx="114.0" cy="283.8" r="6"/><text class="lbl" x="114.0" y="269.8" text-anchor="middle">Spruce Grove</text></g>
+      <g class="dot-g" data-area="stony-plain"><circle class="dot dot--town" cx="64.4" cy="302.4" r="6"/><text class="lbl" x="64.4" y="326.4" text-anchor="middle">Stony Plain</text></g>
+      <g class="dot-g" data-area="leduc"><circle class="dot dot--town" cx="275.2" cy="488.4" r="6"/><text class="lbl" x="275.2" y="512.4" text-anchor="middle">Leduc</text></g>
+      <g class="dot-g" data-area="beaumont"><circle class="dot dot--town" cx="355.8" cy="426.4" r="6"/><text class="lbl" x="366.8" y="430.4" text-anchor="start">Beaumont</text></g>
+      <g class="dot-g" data-area="fort-saskatchewan"><circle class="dot dot--town" cx="455.0" cy="153.6" r="6"/><text class="lbl" x="455.0" y="139.6" text-anchor="middle">Fort Saskatchewan</text></g>
+      <g class="dot-g" data-area="devon"><circle class="dot dot--town" cx="114.0" cy="463.6" r="6"/><text class="lbl" x="114.0" y="487.6" text-anchor="middle">Devon</text></g>
+      <g class="dot-g" data-area="morinville"><circle class="dot dot--town" cx="219.4" cy="91.6" r="6"/><text class="lbl" x="208.4" y="95.6" text-anchor="end">Morinville</text></g>
+      <g class="dot-g" data-area="gibbons"><circle class="dot dot--town" cx="343.4" cy="97.8" r="6"/><text class="lbl" x="354.4" y="101.8" text-anchor="start">Gibbons</text></g>
+      <g class="dot-g" data-area="bon-accord"><circle class="dot dot--town" cx="287.6" cy="54.4" r="6"/><text class="lbl" x="287.6" y="40.4" text-anchor="middle">Bon Accord</text></g>
+      <g class="dot-g" data-area="ardrossan"><circle class="dot dot--town" cx="504.6" cy="259.0" r="6"/><text class="lbl" x="504.6" y="245.0" text-anchor="middle">Ardrossan</text></g>
+      <g class="dot-g" data-area="nisku"><circle class="dot dot--town" cx="300.0" cy="445.0" r="6"/><text class="lbl" x="289.0" y="449.0" text-anchor="end">Nisku</text></g>
+      </g><g class="north" transform="translate(560 40)"><path d="M0 -16 L7 6 L0 1 L-7 6Z"/><text y="22" text-anchor="middle">N</text></g>
+      </svg>
+      </div>
+      <div class="areas__lists">
+        <h3>Edmonton &amp; surrounding towns</h3>
+        <ul class="chips chips--towns">
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/edmonton" data-area="edmonton">Edmonton</a></li>
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/st-albert" data-area="st-albert">St. Albert</a></li>
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/sherwood-park" data-area="sherwood-park">Sherwood Park</a></li>
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/spruce-grove" data-area="spruce-grove">Spruce Grove</a></li>
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/stony-plain" data-area="stony-plain">Stony Plain</a></li>
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/leduc" data-area="leduc">Leduc</a></li>
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/beaumont" data-area="beaumont">Beaumont</a></li>
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/fort-saskatchewan" data-area="fort-saskatchewan">Fort Saskatchewan</a></li>
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/devon" data-area="devon">Devon</a></li>
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/morinville" data-area="morinville">Morinville</a></li>
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/gibbons" data-area="gibbons">Gibbons</a></li>
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/bon-accord" data-area="bon-accord">Bon Accord</a></li>
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/ardrossan" data-area="ardrossan">Ardrossan</a></li>
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/nisku" data-area="nisku">Nisku</a></li>
+        </ul>
+        <h3>Edmonton neighbourhoods</h3>
+        <ul class="chips">
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/downtown-edmonton" data-area="downtown-edmonton">Downtown Edmonton</a></li>
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/windermere" data-area="windermere">Windermere</a></li>
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/terwillegar" data-area="terwillegar">Terwillegar</a></li>
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/riverbend" data-area="riverbend">Riverbend</a></li>
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/mill-woods" data-area="mill-woods">Mill Woods</a></li>
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/old-strathcona" data-area="old-strathcona">Old Strathcona</a></li>
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/glenora" data-area="glenora">Glenora</a></li>
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/wihkwentowin-oliver" data-area="wihkwentowin-oliver">Wîhkwêntôwin (Oliver)</a></li>
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/westmount" data-area="westmount">Westmount</a></li>
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/highlands" data-area="highlands">Highlands</a></li>
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/griesbach" data-area="griesbach">Griesbach</a></li>
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/belgravia" data-area="belgravia">Belgravia</a></li>
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/bonnie-doon" data-area="bonnie-doon">Bonnie Doon</a></li>
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/summerside" data-area="summerside">Summerside</a></li>
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/rutherford" data-area="rutherford">Rutherford</a></li>
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/ambleside" data-area="ambleside">Ambleside</a></li>
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/laurel" data-area="laurel">Laurel</a></li>
+          <li><a href="https://www.spotlessedgecleaning.ca/areas/west-edmonton" data-area="west-edmonton">West Edmonton</a></li>
+        </ul>
+      </div>
+    </div>
   </div>
   <svg class="skyline reveal" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true">
     <path pathLength="1" d="M0 168H70V120h40v-30h28v30h22V96l34-26 34 26v72h40v-58h30V64h18V40h18v24h18v104h36V108l40-34 40 34v60h30V86h26V58h44v28h26v82h40v-70h22V72h30v26h22v70h46v-44l38-32 38 32v44h34V52h20V22h30v30h20v116h40v-86h28V60h40v108h34v-58l46-38 46 38v58h40V90h26V70h34v20h26v78h44v-62h30v-40h18v40h30v62h42v-48l34-28 34 28v48H1440"/>
@@ -573,15 +669,29 @@ details p{margin:0 0 1.6rem;color:var(--muted);max-width:60ch;padding-right:3rem
 </section>
 
 <section class="cta" aria-labelledby="cta-title">
-  <div class="cta__photo"><img src="images/move-in-out-cleaning.webp" alt="" loading="lazy"></div>
   <div class="wrap">
-    <div>
-      <h2 id="cta-title">Ready for a Clean Home?</h2>
-      <p>Get your price in about a minute. No obligation.</p>
-    </div>
-    <div class="cta__btns">
-      <a class="btn btn--leaf" href="https://www.spotlessedgecleaning.ca/contact">Get a Free Quote</a>
-      <a class="btn btn--line" href="tel:+15874001784"><svg><use href="#i-phone"/></svg>Call (587) 400-1784</a>
+    <div class="cta__card reveal">
+      <img class="cta__photo" src="images/move-out-living-room.webp" alt="A bright, empty living room after cleaning" loading="lazy">
+      <div class="cta__glass" aria-hidden="true"></div>
+      <div class="cta__blade" aria-hidden="true"></div>
+      <svg class="spark" style="top:20%;right:14%" aria-hidden="true"><use href="#i-spark"/></svg>
+      <svg class="spark" style="top:44%;right:26%;animation-delay:1.2s" aria-hidden="true"><use href="#i-spark"/></svg>
+      <svg class="spark" style="top:30%;right:6%;animation-delay:2.3s" aria-hidden="true"><use href="#i-spark"/></svg>
+      <div class="cta__body">
+        <h2 id="cta-title">Ready for a Clean Home?</h2>
+        <p>Get your price in about a minute. No obligation.</p>
+        <div class="cta__btns">
+          <a class="btn btn--leaf" href="https://www.spotlessedgecleaning.ca/contact">Get a Free Quote</a>
+          <a class="btn btn--glass" href="tel:+15874001784"><svg><use href="#i-phone"/></svg>Call (587) 400-1784</a>
+        </div>
+      </div>
+      <a class="cta__seal" href="sms:+15874001784" aria-label="Text us for a free quote">
+        <svg class="cta__ring" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="sealpath" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>
+          <text><textPath href="#sealpath" textLength="458" lengthAdjust="spacing">Free quote by text ✦ No obligation ✦</textPath></text>
+        </svg>
+        <span class="cta__seal-ico"><svg><use href="#i-chat"/></svg></span>
+      </a>
     </div>
   </div>
 </section>
@@ -693,6 +803,16 @@ details p{margin:0 0 1.6rem;color:var(--muted);max-width:60ch;padding-right:3rem
   panels.forEach(function(p){
     function open(){ panels.forEach(function(q){ q.classList.toggle('is-open', q === p); }); }
     p.addEventListener('mouseenter', open); p.addEventListener('focus', open);
+  });
+
+  /* areas: hovering a community lights it up on the map */
+  var map = document.querySelector('.map');
+  document.querySelectorAll('.chips a').forEach(function(a){
+    var k = a.getAttribute('data-area');
+    function on(){ map.querySelectorAll('[data-area="'+k+'"]').forEach(function(n){ n.classList.add('is-hot'); }); }
+    function off(){ map.querySelectorAll('.is-hot').forEach(function(n){ n.classList.remove('is-hot'); }); }
+    a.addEventListener('mouseenter', on); a.addEventListener('focus', on);
+    a.addEventListener('mouseleave', off); a.addEventListener('blur', off);
   });
 
   /* line drawings on reveal */
